@@ -1,0 +1,3 @@
+# Intentionally empty. nuget.config references ./local-packages as a package
+# source; the directory must exist or `dotnet restore` fails with NU1301
+# (including inside the Docker build).

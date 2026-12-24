@@ -1,6 +1,39 @@
 # GrandStay
 
-A full-stack hotel management system for rooms, guests and reservations. The web app is a Next.js dashboard, the API is ASP.NET Core 8, and data lives in MongoDB.
+**GrandStay** is a full-stack hotel management system for rooms, guests and reservations. The web app is a Next.js dashboard, the API is ASP.NET Core 8, and data lives in MongoDB.
+
+## The problem it solves
+
+Small hotels, guesthouses and boutique properties often run their front desk on a patchwork of spreadsheets, paper registration cards, notebooks and chat messages. That setup breaks down quickly:
+
+- **Double bookings** happen when two staff members reserve the same room for overlapping dates.
+- **Guest history is lost** — returning visitors' preferences and past stays live in someone's memory or a drawer.
+- **No operational visibility** — managers can't see occupancy, arrivals, departures or revenue at a glance.
+- **Housekeeping falls through the cracks** — room status (clean, dirty, inspected) isn't tracked anywhere central.
+- **Staff accounts are shared** — there is no way to know who checked a guest in or changed a reservation.
+
+GrandStay replaces that chaos with a single internal workspace: one source of truth for rooms, guests and reservations, role-aware accounts, and a dashboard that shows today's operations at a glance.
+
+## What it does
+
+- **Reservations with overlap protection** — the API rejects bookings that conflict with an existing reservation for the same room, so double bookings can't happen.
+- **Guest profiles** — store contact details, notes and stay history; search guests instantly.
+- **Room management** — room types, rates, amenities and housekeeping status (clean / dirty / inspected) in one board.
+- **Front-desk workflow** — create reservations, check guests in and out, and cancel stays from a single screen.
+- **Operations dashboard** — occupancy rate, arrivals and departures today, revenue chart and room-mix breakdown.
+- **Role-aware access** — JWT authentication with admin, manager and front-desk demo accounts.
+- **Self-seeding demo data** — first start creates indexes and loads 16 rooms, 8 guests and 15 reservations, so the app is explorable immediately.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| **Sign-in** — role-aware demo accounts | **Dashboard** — occupancy, arrivals, revenue and room mix |
+| ![Rooms](docs/screenshots/rooms.png) | ![Guests](docs/screenshots/guests.png) |
+| **Rooms** — inventory and housekeeping status | **Guests** — profiles and stay history |
+| ![Reservations](docs/screenshots/bookings.png) | |
+| **Reservations** — bookings with check-in / check-out actions | |
 
 ## Features
 
@@ -87,7 +120,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5000/api
 | ---------- | ------------------------- | ------------- |
 | Admin      | `admin@grandstay.com`     | `admin123`    |
 | Manager    | `manager@grandstay.com`   | `manager123`  |
-| Front desk | `frontdesk@grandstay.com` | `frontdesk123`|
+| Front desk | `frontdesk@grandstay.com` | `frontdesk123` |
 
 ## Docker Compose
 
